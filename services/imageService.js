@@ -1,16 +1,48 @@
 const Collection = require('../models/Collection');
 const logger = require('../utils/logger');
 const imageUtils = require('../utils/image-utils');
-const security = require('../utils/security');
+const { ErrorCode, createError, getHttpStatusCode } = require('../utils/error-codes');
 
 const imageService = {
+  wrapError(error) {
+    if (error.code && error.message && error.level) {
+      return {
+        success: false,
+        error: error,
+        code: getHttpStatusCode(error)
+      };
+    }
+    
+    if (error.message && error.message.includes('已归档')) {
+      return {
+        success: false,
+        error: createError(ErrorCode.COLLECTION_ARCHIVED_CANNOT_MODIFY, error.message),
+        code: 400
+      };
+    }
+    
+    if (error.message && error.message.includes('文件锁')) {
+      return {
+        success: false,
+        error: createError(ErrorCode.FILE_LOCKED, error.message),
+        code: 500
+      };
+    }
+    
+    return {
+      success: false,
+      error: createError(ErrorCode.IMAGE_ERROR, error.message),
+      code: 500
+    };
+  },
+
   uploadImage(collectionId, file) {
     logger.info(`Service: Uploading image for collection: ${collectionId}`);
     
     if (!collectionId || typeof collectionId !== 'string' || collectionId.trim() === '') {
       return {
         success: false,
-        errors: [{ field: 'id', message: '无效的藏品ID' }],
+        errors: [{ field: 'id', message: '无效的藏品ID', errorCode: ErrorCode.PARAMETER_INVALID }],
         code: 400
       };
     }
@@ -19,7 +51,7 @@ const imageService = {
       logger.warn('Service: No file provided for upload');
       return {
         success: false,
-        errors: [{ message: '请选择要上传的图片文件' }],
+        errors: [{ message: '请选择要上传的图片文件', errorCode: ErrorCode.PARAMETER_MISSING }],
         code: 400
       };
     }
@@ -29,7 +61,7 @@ const imageService = {
       logger.warn(`Service: Collection not found for image upload: ${collectionId}`);
       return {
         success: false,
-        errors: [{ message: '藏品不存在' }],
+        errors: [{ message: '藏品不存在', errorCode: ErrorCode.COLLECTION_NOT_FOUND }],
         code: 404
       };
     }
@@ -41,7 +73,7 @@ const imageService = {
       logger.warn(`Service: Invalid image path: ${pathValidation.reason}`);
       return {
         success: false,
-        errors: [{ message: pathValidation.reason }],
+        errors: [{ message: pathValidation.reason, errorCode: ErrorCode.PARAMETER_INVALID }],
         code: 400
       };
     }
@@ -52,7 +84,7 @@ const imageService = {
       if (!updatedCollection) {
         return {
           success: false,
-          errors: [{ message: '添加图片失败' }],
+          errors: [{ message: '添加图片失败', errorCode: ErrorCode.IMAGE_UPLOAD_FAILED }],
           code: 500
         };
       }
@@ -68,11 +100,13 @@ const imageService = {
         code: 200
       };
     } catch (error) {
-      logger.error(`Service: Error uploading image: ${error.message}`, error.stack);
+      logger.error(`Service: Error uploading image: ${error.message}`, { stack: error.stack });
+      
+      const wrapped = this.wrapError(error);
       return {
         success: false,
-        errors: [{ message: '上传图片失败' }],
-        code: 500
+        errors: [{ message: wrapped.error.message, errorCode: wrapped.error }],
+        code: wrapped.code
       };
     }
   },
@@ -83,7 +117,7 @@ const imageService = {
     if (!collectionId || typeof collectionId !== 'string' || collectionId.trim() === '') {
       return {
         success: false,
-        errors: [{ field: 'id', message: '无效的藏品ID' }],
+        errors: [{ field: 'id', message: '无效的藏品ID', errorCode: ErrorCode.PARAMETER_INVALID }],
         code: 400
       };
     }
@@ -91,7 +125,7 @@ const imageService = {
     if (!imagePathParam || typeof imagePathParam !== 'string' || imagePathParam.trim() === '') {
       return {
         success: false,
-        errors: [{ field: 'imagePath', message: '无效的图片路径' }],
+        errors: [{ field: 'imagePath', message: '无效的图片路径', errorCode: ErrorCode.PARAMETER_INVALID }],
         code: 400
       };
     }
@@ -103,7 +137,7 @@ const imageService = {
       logger.warn(`Service: Collection not found for image removal: ${collectionId}`);
       return {
         success: false,
-        errors: [{ message: '藏品不存在' }],
+        errors: [{ message: '藏品不存在', errorCode: ErrorCode.COLLECTION_NOT_FOUND }],
         code: 404
       };
     }
@@ -125,7 +159,7 @@ const imageService = {
       logger.warn(`Service: Image not found in collection: ${collectionId}, path: ${decodedImagePath}`);
       return {
         success: false,
-        errors: [{ message: '图片不存在' }],
+        errors: [{ message: '图片不存在', errorCode: ErrorCode.IMAGE_NOT_FOUND }],
         code: 404
       };
     }
@@ -141,7 +175,7 @@ const imageService = {
       if (!updatedCollection) {
         return {
           success: false,
-          errors: [{ message: '移除图片失败' }],
+          errors: [{ message: '移除图片失败', errorCode: ErrorCode.IMAGE_DELETE_FAILED }],
           code: 500
         };
       }
@@ -154,30 +188,32 @@ const imageService = {
         code: 200
       };
     } catch (error) {
-      logger.error(`Service: Error removing image: ${error.message}`, error.stack);
+      logger.error(`Service: Error removing image: ${error.message}`, { stack: error.stack });
+      
+      const wrapped = this.wrapError(error);
       return {
         success: false,
-        errors: [{ message: '删除图片失败' }],
-        code: 500
+        errors: [{ message: wrapped.error.message, errorCode: wrapped.error }],
+        code: wrapped.code
       };
     }
   },
 
   validateImageFile(file) {
     if (!file) {
-      return { valid: false, reason: '没有上传文件' };
+      return { valid: false, reason: '没有上传文件', errorCode: ErrorCode.PARAMETER_MISSING };
     }
     
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp'];
     if (!allowedTypes.includes(file.mimetype)) {
       logger.warn(`Service: Invalid image type: ${file.mimetype}`);
-      return { valid: false, reason: '不支持的文件类型，仅支持 JPEG、PNG、GIF、WebP、BMP 格式' };
+      return { valid: false, reason: '不支持的文件类型，仅支持 JPEG、PNG、GIF、WebP、BMP 格式', errorCode: ErrorCode.IMAGE_TYPE_NOT_ALLOWED };
     }
     
     const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
       logger.warn(`Service: Image file too large: ${file.size} bytes`);
-      return { valid: false, reason: '文件大小不能超过 5MB' };
+      return { valid: false, reason: '文件大小不能超过 5MB', errorCode: ErrorCode.IMAGE_SIZE_EXCEEDED };
     }
     
     return { valid: true };

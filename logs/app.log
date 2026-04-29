@@ -26,3 +26,151 @@
 {"level":"info","message":"  - DELETE /api/materials/:id        - 删除材质标签","timestamp":"2026-04-29 11:22:33"}
 {"level":"info","message":"========================================","timestamp":"2026-04-29 11:22:33"}
 {"level":"info","message":"Server listening on :::3000","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"非遗手作藏品管理服务已启动","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"服务地址: http://localhost:3000","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"启动时间: 2026-04-29T03:34:42.627Z","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"功能特性:","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 藏品唯一标识校验 (uniqueCode + 数据签名)","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 重复数据拦截保护","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 归档状态保护 (已归档无法修改)","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 自定义分级错误码系统","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 文件缓存 + 锁机制 + 自动备份","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - 全局异常捕获 + 优雅停机","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"API文档:","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/health                      - 健康检查","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/collections                 - 获取藏品列表（支持年代筛选、材质筛选、关键词搜索、分页、归档筛选）","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/collections                 - 登记藏品信息（自动生成唯一标识、重复检测）","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/collections/stats           - 获取藏品统计信息","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/collections/check/duplicates- 检查重复数据","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/collections/code/:uniqueCode- 根据唯一编号查询藏品","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/collections/repair          - 修复数据文件","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/collections/:id             - 获取藏品详情","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - PUT    /api/collections/:id             - 更新藏品信息（已归档保护）","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - DELETE /api/collections/:id             - 删除藏品","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/archive     - 归档藏品","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/unarchive   - 取消归档","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/images      - 上传藏品影像","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - DELETE /api/collections/:id/images/:imagePath - 删除藏品影像","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/materials                    - 获取材质标签列表","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - POST   /api/materials                    - 创建材质标签","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/materials/names              - 获取材质名称列表","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - GET    /api/materials/:id                - 获取材质详情","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - PUT    /api/materials/:id                - 更新材质标签","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"  - DELETE /api/materials/:id                - 删除材质标签","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"Server listening on :::3000","timestamp":"2026-04-29 11:34:42"}
+{"level":"info","message":"[req-1777433720627-ud6kmw] Health check request","timestamp":"2026-04-29 11:35:20"}
+{"level":"info","message":"API Success: 服务运行正常","timestamp":"2026-04-29 11:35:20"}
+{"duration":"5ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433720627-ud6kmw] Request completed","method":"GET","path":"/api/health","statusCode":200,"timestamp":"2026-04-29 11:35:20","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"contentType":"application/json","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433734611-iepprm] Create collection request received","method":"POST","path":"/","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Service: Creating collection","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Creating new collection: ????","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Created backup: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\.backup\\collections.json.2026-04-29T03-35-34-614Z.bak","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Successfully wrote to file: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\collections.json","size":418,"timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Collection created with uniqueCode: HC-MOJI5J2T-3HSOYU","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Service: Collection created successfully: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b, uniqueCode: HC-MOJI5J2T-3HSOYU","timestamp":"2026-04-29 11:35:34"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","duration":"123ms","level":"info","message":"[req-1777433734611-iepprm] Collection created successfully","timestamp":"2026-04-29 11:35:34"}
+{"level":"info","message":"Created: 藏品创建成功","timestamp":"2026-04-29 11:35:34"}
+{"duration":"125ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433734610-4csqz4] Request completed","method":"POST","path":"/api/collections","statusCode":201,"timestamp":"2026-04-29 11:35:34","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"contentType":"application/json","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433750082-e4iu3q] Create collection request received","method":"POST","path":"/","timestamp":"2026-04-29 11:35:50"}
+{"level":"info","message":"Service: Creating collection","timestamp":"2026-04-29 11:35:50"}
+{"level":"info","message":"Creating new collection: ????","timestamp":"2026-04-29 11:35:50"}
+{"level":"warn","message":"Duplicate collection detected: {\"existingId\":\"2ebb9b0a-ef2e-49ca-be0e-d195e843215b\",\"existingName\":\"????\",\"type\":\"signature\",\"field\":\"combination\"}","timestamp":"2026-04-29 11:35:50"}
+{"data":{"material":"??","name":"????"},"level":"error","message":"Service: Error creating collection: 藏品信息已存在，请勿重复录入。相似藏品: ????","timestamp":"2026-04-29 11:35:50"}
+{"duration":"1ms","errors":[{"message":"藏品信息已存在，请勿重复录入。相似藏品: ????"}],"level":"warn","message":"[req-1777433750082-e4iu3q] Collection creation failed","timestamp":"2026-04-29 11:35:50"}
+{"level":"error","message":"API Error: 藏品信息已存在，请勿重复录入。相似藏品: ???? (code: 500)","timestamp":"2026-04-29 11:35:50"}
+{"duration":"2ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433750082-luinro] Request completed","method":"POST","path":"/api/collections","statusCode":500,"timestamp":"2026-04-29 11:35:50","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"非遗手作藏品管理服务已启动","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"服务地址: http://localhost:3000","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"启动时间: 2026-04-29T03:36:42.231Z","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"功能特性:","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 藏品唯一标识校验 (uniqueCode + 数据签名)","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 重复数据拦截保护","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 归档状态保护 (已归档无法修改)","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 自定义分级错误码系统","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 文件缓存 + 锁机制 + 自动备份","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - 全局异常捕获 + 优雅停机","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"API文档:","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/health                      - 健康检查","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/collections                 - 获取藏品列表（支持年代筛选、材质筛选、关键词搜索、分页、归档筛选）","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/collections                 - 登记藏品信息（自动生成唯一标识、重复检测）","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/collections/stats           - 获取藏品统计信息","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/collections/check/duplicates- 检查重复数据","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/collections/code/:uniqueCode- 根据唯一编号查询藏品","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/collections/repair          - 修复数据文件","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/collections/:id             - 获取藏品详情","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - PUT    /api/collections/:id             - 更新藏品信息（已归档保护）","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - DELETE /api/collections/:id             - 删除藏品","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/archive     - 归档藏品","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/unarchive   - 取消归档","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/collections/:id/images      - 上传藏品影像","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - DELETE /api/collections/:id/images/:imagePath - 删除藏品影像","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/materials                    - 获取材质标签列表","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - POST   /api/materials                    - 创建材质标签","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/materials/names              - 获取材质名称列表","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - GET    /api/materials/:id                - 获取材质详情","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - PUT    /api/materials/:id                - 更新材质标签","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"  - DELETE /api/materials/:id                - 删除材质标签","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:36:42"}
+{"level":"info","message":"Server listening on :::3000","timestamp":"2026-04-29 11:36:42"}
+{"contentType":"application/json","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433816847-0b5b4g] Create collection request received","method":"POST","path":"/","timestamp":"2026-04-29 11:36:56"}
+{"level":"info","message":"Service: Creating collection","timestamp":"2026-04-29 11:36:56"}
+{"level":"info","message":"Creating new collection: ????","timestamp":"2026-04-29 11:36:56"}
+{"level":"warn","message":"Duplicate collection detected: {\"existingId\":\"2ebb9b0a-ef2e-49ca-be0e-d195e843215b\",\"existingName\":\"????\",\"type\":\"signature\",\"field\":\"combination\"}","timestamp":"2026-04-29 11:36:56"}
+{"data":{"material":"??","name":"????"},"level":"error","message":"Service: Error creating collection: 藏品信息已存在，请勿重复录入。相似藏品: ????","timestamp":"2026-04-29 11:36:56"}
+{"duration":"3ms","errors":[{"message":"藏品信息已存在，请勿重复录入。相似藏品: ????"}],"level":"warn","message":"[req-1777433816847-0b5b4g] Collection creation failed","timestamp":"2026-04-29 11:36:56"}
+{"level":"warn","message":"Validation Error: 参数校验失败","timestamp":"2026-04-29 11:36:56"}
+{"duration":"6ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433816846-33lghs] Request completed","method":"POST","path":"/api/collections","statusCode":400,"timestamp":"2026-04-29 11:36:56","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433834461-it889n] Get collection stats request received","method":"GET","path":"/stats","timestamp":"2026-04-29 11:37:14"}
+{"level":"info","message":"Service: Getting collection statistics","timestamp":"2026-04-29 11:37:14"}
+{"level":"info","message":"Getting collection statistics","timestamp":"2026-04-29 11:37:14"}
+{"duration":"2ms","level":"info","message":"[req-1777433834461-it889n] Collection stats retrieved successfully","timestamp":"2026-04-29 11:37:14","total":1}
+{"level":"info","message":"API Success: 获取统计信息成功","timestamp":"2026-04-29 11:37:14"}
+{"duration":"3ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433834461-kbyxla] Request completed","method":"GET","path":"/api/collections/stats","statusCode":200,"timestamp":"2026-04-29 11:37:14","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433850339-2czf6w] Check duplicates request received","method":"GET","path":"/check/duplicates","timestamp":"2026-04-29 11:37:30"}
+{"level":"info","message":"Service: Checking for duplicate collections","timestamp":"2026-04-29 11:37:30"}
+{"level":"info","message":"Checking for duplicate collections","timestamp":"2026-04-29 11:37:30"}
+{"duplicatePairs":0,"duration":"1ms","level":"info","message":"[req-1777433850339-2czf6w] Duplicates checked successfully","timestamp":"2026-04-29 11:37:30","total":1}
+{"level":"info","message":"API Success: 未发现重复数据","timestamp":"2026-04-29 11:37:30"}
+{"duration":"2ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433850339-9eejq1] Request completed","method":"GET","path":"/api/collections/check/duplicates","statusCode":200,"timestamp":"2026-04-29 11:37:30","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433863501-zbxk3q] Get collection by uniqueCode request received","method":"GET","path":"/code/HC-MOJI5J2T-3HSOYU","timestamp":"2026-04-29 11:37:43","uniqueCode":"HC-MOJI5J2T-3HSOYU"}
+{"level":"info","message":"Service: Getting collection by uniqueCode: HC-MOJI5J2T-3HSOYU","timestamp":"2026-04-29 11:37:43"}
+{"level":"info","message":"Finding collection by uniqueCode: HC-MOJI5J2T-3HSOYU","timestamp":"2026-04-29 11:37:43"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","duration":"1ms","level":"info","message":"[req-1777433863501-zbxk3q] Collection retrieved by uniqueCode successfully","timestamp":"2026-04-29 11:37:43","uniqueCode":"HC-MOJI5J2T-3HSOYU"}
+{"level":"info","message":"API Success: 获取藏品详情成功","timestamp":"2026-04-29 11:37:43"}
+{"duration":"3ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433863500-gy6vu8] Request completed","method":"GET","path":"/api/collections/code/HC-MOJI5J2T-3HSOYU","statusCode":200,"timestamp":"2026-04-29 11:37:43","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433878331-10ntwt] Archive collection request received","method":"POST","path":"/2ebb9b0a-ef2e-49ca-be0e-d195e843215b/archive","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Service: Archiving collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Archiving collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Created backup: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\.backup\\collections.json.2026-04-29T03-37-58-332Z.bak","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Successfully wrote to file: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\collections.json","size":439,"timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Collection archived: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"Service: Collection archived successfully: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:37:58"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","duration":"163ms","level":"info","message":"[req-1777433878331-10ntwt] Collection archived successfully","timestamp":"2026-04-29 11:37:58"}
+{"level":"info","message":"API Success: 藏品归档成功","timestamp":"2026-04-29 11:37:58"}
+{"duration":"164ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433878330-djjq1g] Request completed","method":"POST","path":"/api/collections/2ebb9b0a-ef2e-49ca-be0e-d195e843215b/archive","statusCode":200,"timestamp":"2026-04-29 11:37:58","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433895138-x277es] Update collection request received","method":"PUT","path":"/2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:15","updateFields":["name"]}
+{"level":"info","message":"Service: Updating collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:15"}
+{"level":"info","message":"Finding collection by id: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:15"}
+{"level":"info","message":"Updating collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:15"}
+{"level":"warn","message":"Cannot update archived collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:15"}
+{"id":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","level":"error","message":"Service: Error updating collection: 已归档的藏品无法修改，请先取消归档","timestamp":"2026-04-29 11:38:15"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","duration":"2ms","errors":[{"message":"已归档的藏品无法修改，请先取消归档"}],"level":"warn","message":"[req-1777433895138-x277es] Update collection failed","timestamp":"2026-04-29 11:38:15"}
+{"level":"warn","message":"Validation Error: 参数校验失败","timestamp":"2026-04-29 11:38:15"}
+{"duration":"4ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433895137-mxnnu8] Request completed","method":"PUT","path":"/api/collections/2ebb9b0a-ef2e-49ca-be0e-d195e843215b","statusCode":400,"timestamp":"2026-04-29 11:38:15","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433908320-27xfmg] Unarchive collection request received","method":"POST","path":"/2ebb9b0a-ef2e-49ca-be0e-d195e843215b/unarchive","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Service: Unarchiving collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Unarchiving collection: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Created backup: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\.backup\\collections.json.2026-04-29T03-38-28-321Z.bak","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Successfully wrote to file: C:\\Users\\LBW\\Desktop\\AI-OPC\\TRAE-2\\data\\collections.json","size":418,"timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Collection unarchived: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"Service: Collection unarchived successfully: 2ebb9b0a-ef2e-49ca-be0e-d195e843215b","timestamp":"2026-04-29 11:38:28"}
+{"collectionId":"2ebb9b0a-ef2e-49ca-be0e-d195e843215b","duration":"34ms","level":"info","message":"[req-1777433908320-27xfmg] Collection unarchived successfully","timestamp":"2026-04-29 11:38:28"}
+{"level":"info","message":"API Success: 藏品取消归档成功","timestamp":"2026-04-29 11:38:28"}
+{"duration":"35ms","ip":"::ffff:127.0.0.1","level":"info","message":"[req-1777433908319-3cd1et] Request completed","method":"POST","path":"/api/collections/2ebb9b0a-ef2e-49ca-be0e-d195e843215b/unarchive","statusCode":200,"timestamp":"2026-04-29 11:38:28","userAgent":"Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.26100.8115"}

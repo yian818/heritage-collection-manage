@@ -586,6 +586,247 @@ const collectionController = {
         500
       ));
     }
+  },
+
+  getCollectionByUniqueCode: async (req, res) => {
+    const startTime = Date.now();
+    const requestId = req.headers['x-request-id'] || `req-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+    const uniqueCode = req.params.uniqueCode;
+    
+    logger.info(`[${requestId}] Get collection by uniqueCode request received`, {
+      ip: req.ip,
+      uniqueCode,
+      method: req.method,
+      path: req.path
+    });
+    
+    try {
+      const result = collectionService.getCollectionByUniqueCode(uniqueCode);
+      const duration = Date.now() - startTime;
+      
+      if (result.success) {
+        logger.info(`[${requestId}] Collection retrieved by uniqueCode successfully`, {
+          uniqueCode,
+          collectionId: result.data.id,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.success(
+          result.data,
+          '获取藏品详情成功'
+        ));
+      } else {
+        logger.warn(`[${requestId}] Get collection by uniqueCode failed`, {
+          uniqueCode,
+          errors: result.errors,
+          duration: `${duration}ms`
+        });
+        
+        if (result.code === 404) {
+          return res.status(result.code).json(ApiResponse.notFound(
+            result.errors.map(e => e.message).join('; ') || '藏品不存在',
+            { uniqueCode }
+          ));
+        }
+        
+        if (result.code === 400) {
+          return res.status(result.code).json(ApiResponse.validationError(
+            result.errors,
+            '参数校验失败'
+          ));
+        }
+        
+        return res.status(result.code).json(ApiResponse.error(
+          result.errors.map(e => e.message).join('; ') || '获取藏品详情失败',
+          result.code
+        ));
+      }
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      logger.error(`[${requestId}] Unexpected error in getCollectionByUniqueCode`, {
+        error: error.message,
+        stack: error.stack,
+        uniqueCode,
+        duration: `${duration}ms`
+      });
+      
+      return res.status(500).json(ApiResponse.error(
+        '服务器内部错误，请稍后重试',
+        500
+      ));
+    }
+  },
+
+  unarchiveCollection: async (req, res) => {
+    const startTime = Date.now();
+    const requestId = req.headers['x-request-id'] || `req-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+    const collectionId = req.params.id;
+    
+    logger.info(`[${requestId}] Unarchive collection request received`, {
+      ip: req.ip,
+      collectionId,
+      method: req.method,
+      path: req.path
+    });
+    
+    try {
+      const result = collectionService.unarchiveCollection(collectionId);
+      const duration = Date.now() - startTime;
+      
+      if (result.success) {
+        logger.info(`[${requestId}] Collection unarchived successfully`, {
+          collectionId,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.success(
+          result.data,
+          '藏品取消归档成功'
+        ));
+      } else {
+        logger.warn(`[${requestId}] Unarchive collection failed`, {
+          collectionId,
+          errors: result.errors,
+          duration: `${duration}ms`
+        });
+        
+        if (result.code === 404) {
+          return res.status(result.code).json(ApiResponse.notFound(
+            result.errors.map(e => e.message).join('; ') || '藏品不存在',
+            { id: collectionId }
+          ));
+        }
+        
+        if (result.code === 400) {
+          return res.status(result.code).json(ApiResponse.validationError(
+            result.errors,
+            '参数校验失败'
+          ));
+        }
+        
+        return res.status(result.code).json(ApiResponse.error(
+          result.errors.map(e => e.message).join('; ') || '取消归档失败',
+          result.code
+        ));
+      }
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      logger.error(`[${requestId}] Unexpected error in unarchiveCollection`, {
+        error: error.message,
+        stack: error.stack,
+        collectionId,
+        duration: `${duration}ms`
+      });
+      
+      return res.status(500).json(ApiResponse.error(
+        '服务器内部错误，请稍后重试',
+        500
+      ));
+    }
+  },
+
+  checkDuplicates: async (req, res) => {
+    const startTime = Date.now();
+    const requestId = req.headers['x-request-id'] || `req-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+    
+    logger.info(`[${requestId}] Check duplicates request received`, {
+      ip: req.ip,
+      method: req.method,
+      path: req.path
+    });
+    
+    try {
+      const result = collectionService.checkDuplicates();
+      const duration = Date.now() - startTime;
+      
+      if (result.success) {
+        logger.info(`[${requestId}] Duplicates checked successfully`, {
+          total: result.data.total,
+          duplicatePairs: result.data.duplicatePairs,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.success(
+          result.data,
+          result.data.duplicatePairs > 0 
+            ? `发现 ${result.data.duplicatePairs} 组重复数据` 
+            : '未发现重复数据'
+        ));
+      } else {
+        logger.warn(`[${requestId}] Check duplicates failed`, {
+          errors: result.errors,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.error(
+          result.errors.map(e => e.message).join('; ') || '检查重复数据失败',
+          result.code
+        ));
+      }
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      logger.error(`[${requestId}] Unexpected error in checkDuplicates`, {
+        error: error.message,
+        stack: error.stack,
+        duration: `${duration}ms`
+      });
+      
+      return res.status(500).json(ApiResponse.error(
+        '服务器内部错误，请稍后重试',
+        500
+      ));
+    }
+  },
+
+  repairData: async (req, res) => {
+    const startTime = Date.now();
+    const requestId = req.headers['x-request-id'] || `req-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
+    
+    logger.info(`[${requestId}] Repair data request received`, {
+      ip: req.ip,
+      method: req.method,
+      path: req.path
+    });
+    
+    try {
+      const result = collectionService.repairData();
+      const duration = Date.now() - startTime;
+      
+      if (result.success) {
+        logger.info(`[${requestId}] Data repair completed`, {
+          action: result.data.action,
+          message: result.data.message,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.success(
+          result.data,
+          result.data.message || '数据修复完成'
+        ));
+      } else {
+        logger.warn(`[${requestId}] Data repair failed`, {
+          errors: result.errors,
+          duration: `${duration}ms`
+        });
+        
+        return res.status(result.code).json(ApiResponse.error(
+          result.errors.map(e => e.message).join('; ') || '数据修复失败',
+          result.code
+        ));
+      }
+    } catch (error) {
+      const duration = Date.now() - startTime;
+      logger.error(`[${requestId}] Unexpected error in repairData`, {
+        error: error.message,
+        stack: error.stack,
+        duration: `${duration}ms`
+      });
+      
+      return res.status(500).json(ApiResponse.error(
+        '服务器内部错误，请稍后重试',
+        500
+      ));
+    }
   }
 };
 
