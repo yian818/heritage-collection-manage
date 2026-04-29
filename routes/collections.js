@@ -7,6 +7,12 @@ const router = express.Router();
 
 router.get('/stats', collectionController.getCollectionStats);
 
+router.get('/check/duplicates', collectionController.checkDuplicates);
+
+router.get('/code/:uniqueCode', collectionController.getCollectionByUniqueCode);
+
+router.post('/repair', collectionController.repairData);
+
 router.get('/',
   validate('queryParams', 'query'),
   collectionController.getAllCollections
@@ -27,6 +33,8 @@ router.put('/:id',
 router.delete('/:id', collectionController.deleteCollection);
 
 router.post('/:id/archive', collectionController.archiveCollection);
+
+router.post('/:id/unarchive', collectionController.unarchiveCollection);
 
 router.post('/:id/images',
   uploadMiddleware('image'),
