@@ -2,3 +2,27 @@
 {"level":"info","message":"非遗手作藏品管理服务已启动","timestamp":"2026-04-29 11:11:10"}
 {"level":"info","message":"服务地址: http://localhost:3000","timestamp":"2026-04-29 11:11:10"}
 {"level":"info","message":"API文档: \n    - GET  /api/health                - 健康检查\n    - GET  /api/collections           - 获取藏品列表（支持年代筛选、材质筛选、关键词搜索、分页）\n    - POST /api/collections           - 登记藏品信息\n    - GET  /api/collections/:id       - 获取藏品详情\n    - PUT  /api/collections/:id       - 更新藏品信息\n    - DELETE /api/collections/:id     - 删除藏品\n    - POST /api/collections/:id/archive - 归档藏品\n    - POST /api/collections/:id/images - 上传藏品影像\n    - DELETE /api/collections/:id/images/:imagePath - 删除藏品影像\n    - GET  /api/collections/stats     - 获取藏品统计信息\n    - GET  /api/materials              - 获取材质标签列表\n    - POST /api/materials              - 创建材质标签\n    - GET  /api/materials/names        - 获取材质名称列表\n    - GET  /api/materials/:id          - 获取材质详情\n    - PUT  /api/materials/:id          - 更新材质标签\n    - DELETE /api/materials/:id        - 删除材质标签","timestamp":"2026-04-29 11:11:10"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"非遗手作藏品管理服务已启动","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"服务地址: http://localhost:3000","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"启动时间: 2026-04-29T03:22:33.525Z","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"API文档:","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/health                - 健康检查","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/collections           - 获取藏品列表（支持年代筛选、材质筛选、关键词搜索、分页）","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - POST /api/collections           - 登记藏品信息","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/collections/:id       - 获取藏品详情","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - PUT  /api/collections/:id       - 更新藏品信息","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - DELETE /api/collections/:id     - 删除藏品","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - POST /api/collections/:id/archive - 归档藏品","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - POST /api/collections/:id/images - 上传藏品影像","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - DELETE /api/collections/:id/images/:imagePath - 删除藏品影像","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/collections/stats     - 获取藏品统计信息","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/materials              - 获取材质标签列表","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - POST /api/materials              - 创建材质标签","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/materials/names        - 获取材质名称列表","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - GET  /api/materials/:id          - 获取材质详情","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - PUT  /api/materials/:id          - 更新材质标签","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"  - DELETE /api/materials/:id        - 删除材质标签","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"========================================","timestamp":"2026-04-29 11:22:33"}
+{"level":"info","message":"Server listening on :::3000","timestamp":"2026-04-29 11:22:33"}
